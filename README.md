@@ -6,7 +6,8 @@ Essential Spectrum, Existence and Simplicity*.
 ## Main theorems
 
 [`Main.lean`](BrackenMelloy/Main.lean) proves that the essential spectrum is
-$[-1,0]$, a maximizing eigenfunction exists, and every positive eigenvalue is simple.
+$[-1,0]$ and a maximizing eigenfunction exists. Every eigenvalue $c \ne 0$
+is simple, and its eigenfunctions have unique entire representatives with $f(0) \ne 0$.
 
 ## Reproducibility
 

@@ -47,7 +47,7 @@ theorem backflow_eigenfunction_entire {c : ℂ} (hc : c ≠ 0) {f : H}
     ∃! F : ℂ → ℂ, IsEntireRepresentative f F :=
   backflowOperator_isKernelOperator.existsUnique_entire_eigenfunction hc hf
 
-/-- Nonvanishing at the origin, in fact for every nonzero eigenvalue. -/
+/-- Nonvanishing at the origin for eigenfunctions with nonzero eigenvalue. -/
 theorem backflow_eigenfunction_origin_ne_zero {c : ℂ} (hc : c ≠ 0) {f : H}
     (hf : backflowOperator f = c • f) (hf0 : f ≠ 0) :
     eigenfunctionRepresentative c f 0 ≠ 0 :=
@@ -59,18 +59,18 @@ theorem backflow_eigenvalue_simple {c : ℂ} (hc : c ≠ 0)
     Module.finrank ℂ (Module.End.eigenspace backflowOperator.toLinearMap c) = 1 :=
   backflowOperator_isKernelOperator.finrank_eigenspace_eq_one hc hEigen
 
-/-- Theorem 1.2, with the positive-eigenvalue hypotheses stated as in the paper. -/
+/-- Theorem 1.2 gives entire representatives, nonvanishing at the origin,
+and simplicity for nonzero eigenvalues. -/
 theorem theorem_1_2 :
     (∀ (c : ℂ) (f : H), c ≠ 0 → backflowOperator f = c • f →
       ∃! F : ℂ → ℂ, IsEntireRepresentative f F) ∧
-    (∀ (c : ℝ) (f : H), 0 < c → backflowOperator f = (c : ℂ) • f → f ≠ 0 →
-      eigenfunctionRepresentative (c : ℂ) f 0 ≠ 0 ∧
-      Module.finrank ℂ (Module.End.eigenspace backflowOperator.toLinearMap (c : ℂ)) = 1) := by
+    (∀ (c : ℂ) (f : H), c ≠ 0 → backflowOperator f = c • f → f ≠ 0 →
+      eigenfunctionRepresentative c f 0 ≠ 0 ∧
+      Module.finrank ℂ (Module.End.eigenspace backflowOperator.toLinearMap c) = 1) := by
   refine ⟨fun _c _f hc hf => backflow_eigenfunction_entire hc hf, ?_⟩
   intro c f hc hf hf0
-  have hc0 : (c : ℂ) ≠ 0 := ofReal_ne_zero.mpr hc.ne'
-  refine ⟨backflow_eigenfunction_origin_ne_zero hc0 hf hf0,
-    backflow_eigenvalue_simple hc0 ?_⟩
+  refine ⟨backflow_eigenfunction_origin_ne_zero hc hf hf0,
+    backflow_eigenvalue_simple hc ?_⟩
   exact Module.End.hasEigenvalue_of_hasEigenvector
     ⟨Module.End.mem_eigenspace_iff.mpr hf, hf0⟩
 
