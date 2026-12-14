@@ -1,9 +1,2 @@
 .lake/
-.mathlib/
-.toolchains/
-downloads/
-tmp/
-upload/
-*.olean
-*.ilean
-*.trace
+.DS_Store

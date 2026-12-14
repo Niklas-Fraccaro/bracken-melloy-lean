@@ -1,6 +1,5 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/bin/sh
+set -eu
 
 cd "$(dirname "$0")"
-./scripts/lakew build
-./scripts/lakew env lean Audit.lean
+exec lake build BrackenMelloy +BrackenMelloy.Audit
