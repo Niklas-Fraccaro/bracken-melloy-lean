@@ -1,0 +1,11 @@
+name = "brackenMelloy"
+version = "0.1.0"
+defaultTargets = ["BrackenMelloy"]
+
+[[lean_lib]]
+name = "BrackenMelloy"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13cbaa0e93b11069dfc3646e04aa9e004ab2e54"

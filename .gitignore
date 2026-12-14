@@ -1,0 +1,9 @@
+.lake/
+.mathlib/
+.toolchains/
+downloads/
+tmp/
+upload/
+*.olean
+*.ilean
+*.trace
